@@ -347,7 +347,9 @@ class Settings {
 			$this->render_delivery();
 		}
 		submit_button();
-		echo '</form></div>';
+		echo '</form>';
+		Other_Plugins::render( 'sidcraft-restaurant-for-sidcraft-commerce', false );
+		echo '</div>';
 		if ( 'style' === $tab ) {
 			wp_add_inline_script( 'wp-color-picker', 'jQuery(function($){$(".sidrest-color").wpColorPicker();});' );
 		}

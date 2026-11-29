@@ -111,6 +111,7 @@ final class Plugin {
 		if ( is_admin() ) {
 			require_once SIDREST_PATH . 'includes/admin/class-admin.php';
 			require_once SIDREST_PATH . 'includes/admin/class-settings.php';
+			require_once SIDREST_PATH . 'includes/admin/class-other-plugins.php';
 			require_once SIDREST_PATH . 'includes/admin/class-qr.php';
 			require_once SIDREST_PATH . 'includes/admin/class-delivery-admin.php';
 			require_once SIDREST_PATH . 'includes/admin/class-extras.php';
@@ -118,6 +119,16 @@ final class Plugin {
 			require_once SIDREST_PATH . 'includes/admin/class-bookings-admin.php';
 			( new Admin\Admin() )->hooks();
 			( new Admin\Settings() )->hooks();
+			// "More from Sidcraft": a folded card above the Menus list (the plugin's main screen).
+			add_action(
+				'admin_notices',
+				static function () {
+					$screen = get_current_screen();
+					if ( $screen && 'edit-' . Post_Types::MENU === $screen->id && current_user_can( manage_cap() ) ) {
+						Admin\Other_Plugins::render( 'sidcraft-restaurant-for-sidcraft-commerce', false );
+					}
+				}
+			);
 			( new Admin\Qr() )->hooks();
 			( new Admin\Delivery_Admin() )->hooks();
 			( new Admin\Extras() )->hooks();

@@ -5,7 +5,7 @@ Tags: restaurant, menu, food ordering, table reservations, delivery
 Requires at least: 6.3
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.2.2
+Stable tag: 1.2.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -224,6 +224,9 @@ Settings are removed when you delete the plugin. To remove menus, sections, item
 8. The table booking form.
 
 == Changelog ==
+
+= 1.2.3 =
+* New: a "More from Sidcraft" card with links to the author's other free plugins on WordPress.org (folded above the Menus list and under Restaurant settings). It is plain text and links; nothing is fetched or sent.
 
 = 1.2.2 =
 * Fixed: WordPress Plugin Check reports (translator note, nonce check where serving times are saved, template variable prefix). No changes in behaviour.
